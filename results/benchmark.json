@@ -1,0 +1,236 @@
+[
+  {
+    "region": "test",
+    "reference": "test-20160830",
+    "target": "test-20161026",
+    "rotation": 0,
+    "learned": false,
+    "inliers": 210,
+    "grid_median_px": 0.451,
+    "grid_max_px": 0.569
+  },
+  {
+    "region": "test",
+    "reference": "test-20160830",
+    "target": "test-20161026",
+    "rotation": 0,
+    "learned": true,
+    "inliers": 254,
+    "grid_median_px": 0.435,
+    "grid_max_px": 0.533
+  },
+  {
+    "region": "test",
+    "reference": "test-20160830",
+    "target": "test-20161026",
+    "rotation": 7,
+    "learned": false,
+    "inliers": 188,
+    "grid_median_px": 0.36,
+    "grid_max_px": 0.428
+  },
+  {
+    "region": "test",
+    "reference": "test-20160830",
+    "target": "test-20161026",
+    "rotation": 7,
+    "learned": true,
+    "inliers": 232,
+    "grid_median_px": 0.411,
+    "grid_max_px": 0.517
+  },
+  {
+    "region": "test",
+    "reference": "test-20160830",
+    "target": "test-20190407",
+    "rotation": 0,
+    "learned": false,
+    "inliers": 70,
+    "grid_median_px": 0.503,
+    "grid_max_px": 0.554
+  },
+  {
+    "region": "test",
+    "reference": "test-20160830",
+    "target": "test-20190407",
+    "rotation": 0,
+    "learned": true,
+    "inliers": 90,
+    "grid_median_px": 0.465,
+    "grid_max_px": 0.65
+  },
+  {
+    "region": "test",
+    "reference": "test-20160830",
+    "target": "test-20190407",
+    "rotation": 7,
+    "learned": false,
+    "inliers": 70,
+    "grid_median_px": 0.551,
+    "grid_max_px": 0.61
+  },
+  {
+    "region": "test",
+    "reference": "test-20160830",
+    "target": "test-20190407",
+    "rotation": 7,
+    "learned": true,
+    "inliers": 89,
+    "grid_median_px": 0.593,
+    "grid_max_px": 0.732
+  },
+  {
+    "region": "test",
+    "reference": "test-20161026",
+    "target": "test-20190407",
+    "rotation": 0,
+    "learned": false,
+    "inliers": 162,
+    "grid_median_px": 1.169,
+    "grid_max_px": 1.651
+  },
+  {
+    "region": "test",
+    "reference": "test-20161026",
+    "target": "test-20190407",
+    "rotation": 0,
+    "learned": true,
+    "inliers": 188,
+    "grid_median_px": 1.136,
+    "grid_max_px": 1.638
+  },
+  {
+    "region": "test",
+    "reference": "test-20161026",
+    "target": "test-20190407",
+    "rotation": 7,
+    "learned": false,
+    "inliers": 154,
+    "grid_median_px": 1.278,
+    "grid_max_px": 1.756
+  },
+  {
+    "region": "test",
+    "reference": "test-20161026",
+    "target": "test-20190407",
+    "rotation": 7,
+    "learned": true,
+    "inliers": 187,
+    "grid_median_px": 1.221,
+    "grid_max_px": 1.62
+  },
+  {
+    "region": "south",
+    "reference": "south-20160830",
+    "target": "south-20161026",
+    "rotation": 0,
+    "learned": false,
+    "inliers": 152,
+    "grid_median_px": 0.528,
+    "grid_max_px": 0.647
+  },
+  {
+    "region": "south",
+    "reference": "south-20160830",
+    "target": "south-20161026",
+    "rotation": 0,
+    "learned": true,
+    "inliers": 179,
+    "grid_median_px": 0.517,
+    "grid_max_px": 0.666
+  },
+  {
+    "region": "south",
+    "reference": "south-20160830",
+    "target": "south-20161026",
+    "rotation": 7,
+    "learned": false,
+    "inliers": 107,
+    "grid_median_px": 0.538,
+    "grid_max_px": 0.727
+  },
+  {
+    "region": "south",
+    "reference": "south-20160830",
+    "target": "south-20161026",
+    "rotation": 7,
+    "learned": true,
+    "inliers": 129,
+    "grid_median_px": 0.546,
+    "grid_max_px": 0.717
+  },
+  {
+    "region": "south",
+    "reference": "south-20160830",
+    "target": "south-20190407",
+    "rotation": 0,
+    "learned": false,
+    "inliers": 14,
+    "grid_median_px": 0.351,
+    "grid_max_px": 0.494
+  },
+  {
+    "region": "south",
+    "reference": "south-20160830",
+    "target": "south-20190407",
+    "rotation": 0,
+    "learned": true,
+    "inliers": 18,
+    "grid_median_px": 0.569,
+    "grid_max_px": 0.659
+  },
+  {
+    "region": "south",
+    "reference": "south-20160830",
+    "target": "south-20190407",
+    "rotation": 7,
+    "learned": false,
+    "failure": "No consistent alignment"
+  },
+  {
+    "region": "south",
+    "reference": "south-20160830",
+    "target": "south-20190407",
+    "rotation": 7,
+    "learned": true,
+    "failure": "No consistent alignment"
+  },
+  {
+    "region": "south",
+    "reference": "south-20161026",
+    "target": "south-20190407",
+    "rotation": 0,
+    "learned": false,
+    "inliers": 15,
+    "grid_median_px": 0.972,
+    "grid_max_px": 1.179
+  },
+  {
+    "region": "south",
+    "reference": "south-20161026",
+    "target": "south-20190407",
+    "rotation": 0,
+    "learned": true,
+    "inliers": 26,
+    "grid_median_px": 0.796,
+    "grid_max_px": 1.067
+  },
+  {
+    "region": "south",
+    "reference": "south-20161026",
+    "target": "south-20190407",
+    "rotation": 7,
+    "learned": false,
+    "failure": "No consistent alignment"
+  },
+  {
+    "region": "south",
+    "reference": "south-20161026",
+    "target": "south-20190407",
+    "rotation": 7,
+    "learned": true,
+    "inliers": 23,
+    "grid_median_px": 1.126,
+    "grid_max_px": 1.186
+  }
+]
