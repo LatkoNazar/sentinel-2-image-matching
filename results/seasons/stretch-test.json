@@ -1,0 +1,480 @@
+[
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.4939,
+    "inliers": 16,
+    "correct_at_3": 16,
+    "ms": 128.48
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.5482,
+    "inliers": 17,
+    "correct_at_3": 17,
+    "ms": 129.02
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.963,
+    "inliers": 15,
+    "correct_at_3": 15,
+    "ms": 131.35
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.9149,
+    "inliers": 17,
+    "correct_at_3": 17,
+    "ms": 128.63
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.5434,
+    "inliers": 13,
+    "correct_at_3": 13,
+    "ms": 127.77
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.365,
+    "inliers": 7,
+    "correct_at_3": 7,
+    "ms": 128.99
+  },
+  {
+    "region": "test1",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.6383,
+    "inliers": 104,
+    "correct_at_3": 104,
+    "ms": 128.03
+  },
+  {
+    "region": "test1",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.6013,
+    "inliers": 81,
+    "correct_at_3": 81,
+    "ms": 129.45
+  },
+  {
+    "region": "test1",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.3329,
+    "inliers": 31,
+    "correct_at_3": 31,
+    "ms": 130.64
+  },
+  {
+    "region": "test1",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.6969,
+    "inliers": 23,
+    "correct_at_3": 22,
+    "ms": 127.81
+  },
+  {
+    "region": "test1",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.8596,
+    "inliers": 23,
+    "correct_at_3": 23,
+    "ms": 133.84
+  },
+  {
+    "region": "test1",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.9778,
+    "inliers": 20,
+    "correct_at_3": 20,
+    "ms": 134.06
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": false,
+    "median_px": 3.5384,
+    "inliers": 8,
+    "correct_at_3": 8,
+    "ms": 131.43
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.8833,
+    "inliers": 8,
+    "correct_at_3": 8,
+    "ms": 131.93
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 1.32,
+    "inliers": 11,
+    "correct_at_3": 11,
+    "ms": 129.42
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 1.255,
+    "inliers": 10,
+    "correct_at_3": 10,
+    "ms": 130.74
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 127.91
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 133.11
+  },
+  {
+    "region": "test2",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.5291,
+    "inliers": 59,
+    "correct_at_3": 59,
+    "ms": 132.15
+  },
+  {
+    "region": "test2",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.5213,
+    "inliers": 43,
+    "correct_at_3": 43,
+    "ms": 133.65
+  },
+  {
+    "region": "test2",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 130.18
+  },
+  {
+    "region": "test2",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 131.53
+  },
+  {
+    "region": "test2",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 125.73
+  },
+  {
+    "region": "test2",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 129.05
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 121.58
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 120.44
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 120.81
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 119.53
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 117.42
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Degenerate alignment",
+    "ms": 116.53
+  },
+  {
+    "region": "test3",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.5296,
+    "inliers": 10,
+    "correct_at_3": 10,
+    "ms": 125.3
+  },
+  {
+    "region": "test3",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.3824,
+    "inliers": 9,
+    "correct_at_3": 9,
+    "ms": 127.77
+  },
+  {
+    "region": "test3",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 1.0514,
+    "inliers": 7,
+    "correct_at_3": 7,
+    "ms": 120.78
+  },
+  {
+    "region": "test3",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 121.46
+  },
+  {
+    "region": "test3",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 119.75
+  },
+  {
+    "region": "test3",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Degenerate alignment",
+    "ms": 124.28
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 131.62
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 131.04
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 127.4
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Degenerate alignment",
+    "ms": 129.01
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 117.07
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Degenerate alignment",
+    "ms": 118.23
+  },
+  {
+    "region": "test4",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.4691,
+    "inliers": 76,
+    "correct_at_3": 76,
+    "ms": 132.34
+  },
+  {
+    "region": "test4",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.5059,
+    "inliers": 67,
+    "correct_at_3": 67,
+    "ms": 132.93
+  },
+  {
+    "region": "test4",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 119.81
+  },
+  {
+    "region": "test4",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 123.8
+  },
+  {
+    "region": "test4",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 116.18
+  },
+  {
+    "region": "test4",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 120.26
+  }
+]

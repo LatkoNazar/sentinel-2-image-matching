@@ -1,0 +1,112 @@
+[
+  {
+    "region": "val",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 108.44
+  },
+  {
+    "region": "val",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 96.07
+  },
+  {
+    "region": "val",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 116.99
+  },
+  {
+    "region": "val",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 112.2
+  },
+  {
+    "region": "val",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "median_px": 277.9377,
+    "inliers": 7,
+    "correct_at_3": 0,
+    "ms": 88.16
+  },
+  {
+    "region": "val",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Degenerate alignment",
+    "ms": 82.55
+  },
+  {
+    "region": "val",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 85.91
+  },
+  {
+    "region": "val",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 88.62
+  },
+  {
+    "region": "val",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 65.3
+  },
+  {
+    "region": "val",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 61.01
+  },
+  {
+    "region": "val",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Degenerate alignment",
+    "ms": 80.15
+  },
+  {
+    "region": "val",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "No consistent alignment",
+    "ms": 78.62
+  }
+]

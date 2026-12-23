@@ -1,0 +1,444 @@
+[
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 162.03
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 92.39
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 97.44
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 102.39
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.53
+  },
+  {
+    "region": "test1",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.57
+  },
+  {
+    "region": "test1",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.3724,
+    "inliers": 83,
+    "correct_at_3": 83,
+    "ms": 103.27
+  },
+  {
+    "region": "test1",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": true,
+    "median_px": 0.9367,
+    "inliers": 7,
+    "correct_at_3": 7,
+    "ms": 97.32
+  },
+  {
+    "region": "test1",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 97.49
+  },
+  {
+    "region": "test1",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.13
+  },
+  {
+    "region": "test1",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.819,
+    "inliers": 12,
+    "correct_at_3": 12,
+    "ms": 97.28
+  },
+  {
+    "region": "test1",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 97.39
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.83
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.74
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.5
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.82
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.88
+  },
+  {
+    "region": "test2",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.4
+  },
+  {
+    "region": "test2",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.4928,
+    "inliers": 28,
+    "correct_at_3": 28,
+    "ms": 97.68
+  },
+  {
+    "region": "test2",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 96.15
+  },
+  {
+    "region": "test2",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.69
+  },
+  {
+    "region": "test2",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.54
+  },
+  {
+    "region": "test2",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 94.12
+  },
+  {
+    "region": "test2",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.78
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 94.35
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 94.34
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.77
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.98
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 94.29
+  },
+  {
+    "region": "test3",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 94.27
+  },
+  {
+    "region": "test3",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 96.29
+  },
+  {
+    "region": "test3",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.26
+  },
+  {
+    "region": "test3",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.58
+  },
+  {
+    "region": "test3",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.44
+  },
+  {
+    "region": "test3",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.38
+  },
+  {
+    "region": "test3",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.54
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.49
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "summer",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.75
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 94.61
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.87
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 94.26
+  },
+  {
+    "region": "test4",
+    "a": "spring",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.67
+  },
+  {
+    "region": "test4",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 0,
+    "ok": true,
+    "median_px": 0.5459,
+    "inliers": 34,
+    "correct_at_3": 34,
+    "ms": 97.29
+  },
+  {
+    "region": "test4",
+    "a": "summer",
+    "b": "autumn",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 97.26
+  },
+  {
+    "region": "test4",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.13
+  },
+  {
+    "region": "test4",
+    "a": "summer",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.42
+  },
+  {
+    "region": "test4",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 0,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.34
+  },
+  {
+    "region": "test4",
+    "a": "autumn",
+    "b": "winter",
+    "rotation": 7,
+    "ok": false,
+    "failure": "Insufficient correspondences",
+    "ms": 93.43
+  }
+]

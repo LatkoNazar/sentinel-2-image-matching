@@ -1,0 +1,290 @@
+[
+  {
+    "file": "train1-spring-TCI.png",
+    "sha256": "b17bfe0e3e7d5d0807d4aa2513e99345343abe64e53b963e721083db657b11b6",
+    "empty": 0.0,
+    "p02": 41.0,
+    "p98": 213.0,
+    "saturated": 0.010012308756510416
+  },
+  {
+    "file": "train2-spring-TCI.png",
+    "sha256": "715224d570cce9fae057895f59d340cce89b80dd63e6a91434e30a13993a2b2a",
+    "empty": 0.0,
+    "p02": 43.0,
+    "p98": 102.0,
+    "saturated": 0.00171661376953125
+  },
+  {
+    "file": "train3-spring-TCI.png",
+    "sha256": "6b8ad55e72f9e4462353225fd51b92a016a3e9cdcfea57a18ed9eea47c4def65",
+    "empty": 0.0,
+    "p02": 53.0,
+    "p98": 177.0,
+    "saturated": 0.007562001546223958
+  },
+  {
+    "file": "train4-spring-TCI.png",
+    "sha256": "8cb8c012efbe400f38cebb709bce47c1d8c7417ab397b8aebab7e23a65d86a35",
+    "empty": 0.0,
+    "p02": 55.0,
+    "p98": 155.0,
+    "saturated": 0.006395975748697917
+  },
+  {
+    "file": "val-spring-TCI.png",
+    "sha256": "d02a5cd5531544c13aa10d5837b7d6dc564f09901929045bda6df0b58af738ef",
+    "empty": 0.0,
+    "p02": 36.0,
+    "p98": 255.0,
+    "saturated": 0.15580113728841147
+  },
+  {
+    "file": "test1-spring-TCI.png",
+    "sha256": "8073ea26fefbbd462eeaafd87a42c72c8c18fa3c116a30ad81e950d4c550268d",
+    "empty": 0.0,
+    "p02": 40.0,
+    "p98": 177.0,
+    "saturated": 0.004085540771484375
+  },
+  {
+    "file": "test2-spring-TCI.png",
+    "sha256": "9f6a27f4684a2ce5129c36d5ee0e62e12a3415102b69e237fa67faa42f0f4b9a",
+    "empty": 0.0,
+    "p02": 45.0,
+    "p98": 255.0,
+    "saturated": 0.058855692545572914
+  },
+  {
+    "file": "test3-spring-TCI.png",
+    "sha256": "dd1637958eeb367512d41d130ad61ee0dd843efe9b4c9bd2fa0ee32543c1568b",
+    "empty": 0.0,
+    "p02": 36.0,
+    "p98": 255.0,
+    "saturated": 0.11075210571289062
+  },
+  {
+    "file": "test4-spring-TCI.png",
+    "sha256": "0feaa94365c03ad103f9dbce16ed21184003a4fd8f92edaf204fa1ef63180a41",
+    "empty": 0.0,
+    "p02": 49.0,
+    "p98": 255.0,
+    "saturated": 0.0766754150390625
+  },
+  {
+    "file": "train1-summer-TCI.png",
+    "sha256": "864c0e8fc53b77d87df936a0feda71add1cd980e45886f6a95b5a898e2fde878",
+    "empty": 0.0,
+    "p02": 27.0,
+    "p98": 78.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "train2-summer-TCI.png",
+    "sha256": "f3586e9380df740760d58ec7d070a26c8a5aaf020e59bd4a61f347ec1185802b",
+    "empty": 0.0,
+    "p02": 31.0,
+    "p98": 88.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "train3-summer-TCI.png",
+    "sha256": "a26400fdc279fc1181c47c0efc47e032f71c40684023e31a99fab39ccd2d088c",
+    "empty": 0.0,
+    "p02": 28.0,
+    "p98": 83.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "train4-summer-TCI.png",
+    "sha256": "843a808c190e98f6e6658b8940d00f86142d971b98e2c2e300760b6ed3d3d963",
+    "empty": 0.0,
+    "p02": 28.0,
+    "p98": 91.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "val-summer-TCI.png",
+    "sha256": "12914ea087550d50f0c50d05747d24ef8637230fdd4d0c1b0fd594c5a4e7eb66",
+    "empty": 0.0,
+    "p02": 40.0,
+    "p98": 89.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "test1-summer-TCI.png",
+    "sha256": "65d2286e3ab03ee39025e244073aaad6544ab4a1830dd013666fe516fe5f9a43",
+    "empty": 0.0,
+    "p02": 26.0,
+    "p98": 71.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "test2-summer-TCI.png",
+    "sha256": "076372722cefefacb3cccffb98591b975a70c0083bb3029ee6407ec57dc775c2",
+    "empty": 0.0,
+    "p02": 31.0,
+    "p98": 76.0,
+    "saturated": 2.5431315104166665e-06
+  },
+  {
+    "file": "test3-summer-TCI.png",
+    "sha256": "9a83a33d3143ed673fdb3a24eb86b72a5920e1ff14a104e1eef5f703b0f15642",
+    "empty": 0.0,
+    "p02": 33.0,
+    "p98": 80.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "test4-summer-TCI.png",
+    "sha256": "c3cd8fe7e6aefb6ffa9502de5bd1ab846d03ba926c859faa216412a6baf03c1b",
+    "empty": 0.0,
+    "p02": 39.0,
+    "p98": 86.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "train1-autumn-TCI.png",
+    "sha256": "646fa673124be954af5a2373e858a9247f1defaf94bb40fdbf397d2a60652d65",
+    "empty": 0.14450836181640625,
+    "p02": 0.0,
+    "p98": 89.0,
+    "saturated": 2.5431315104166665e-06
+  },
+  {
+    "file": "train2-autumn-TCI.png",
+    "sha256": "183dab996f03cb65aa22ed24339c92eaa5a2e3038ad5a5cfa7b15c1e15ec9d72",
+    "empty": 0.0,
+    "p02": 37.0,
+    "p98": 98.0,
+    "saturated": 2.5431315104166668e-05
+  },
+  {
+    "file": "train3-autumn-TCI.png",
+    "sha256": "a4368d94f6627e0a3481d8e16d26308d995339187adadafa89d6b7f0a9cca623",
+    "empty": 0.0,
+    "p02": 38.0,
+    "p98": 97.0,
+    "saturated": 2.5431315104166665e-06
+  },
+  {
+    "file": "train4-autumn-TCI.png",
+    "sha256": "4777ee3e5040ff8f5160fa312e7d22dbd117efaff433e0a45f27949c3cb2cb13",
+    "empty": 0.0,
+    "p02": 40.0,
+    "p98": 98.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "val-autumn-TCI.png",
+    "sha256": "5c97dd8aab8bef6f8b538cb126bc202d111ac03ac274558dd87235e450e8e3fb",
+    "empty": 0.0,
+    "p02": 45.0,
+    "p98": 119.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "test1-autumn-TCI.png",
+    "sha256": "a1371d3d2f53fbf38a3f98da0a7700c2ab779258b39510b3e634ada9ac355576",
+    "empty": 0.0,
+    "p02": 37.0,
+    "p98": 89.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "test2-autumn-TCI.png",
+    "sha256": "142ba65d55bc17c881a3f5dc680f558341f052305b27e65a355e1ee1893b3e5f",
+    "empty": 0.0,
+    "p02": 34.0,
+    "p98": 99.0,
+    "saturated": 5.086263020833333e-06
+  },
+  {
+    "file": "test3-autumn-TCI.png",
+    "sha256": "3c9dabd2b2b0d1ad320e67ef27e90f2656e761617680f5614f496dab6eb280fb",
+    "empty": 0.0,
+    "p02": 39.0,
+    "p98": 119.0,
+    "saturated": 1.2715657552083334e-05
+  },
+  {
+    "file": "test4-autumn-TCI.png",
+    "sha256": "ca490a81297b53eb978b952fe03f83ac055220fbbaff5b83a10dc521b4e640b6",
+    "empty": 0.0,
+    "p02": 45.0,
+    "p98": 94.0,
+    "saturated": 0.0
+  },
+  {
+    "file": "train1-winter-TCI.png",
+    "sha256": "11d2ec7a8c0e813bcd14bbbae8a2c8737724b5b8ceacb73975a1b7437828800d",
+    "empty": 0.0,
+    "p02": 115.0,
+    "p98": 255.0,
+    "saturated": 0.3840433756510417
+  },
+  {
+    "file": "train2-winter-TCI.png",
+    "sha256": "b9949ff221ce986e058daf6a7a7b9db3f93f40e4e34f24ab7561518172050055",
+    "empty": 0.0,
+    "p02": 164.0,
+    "p98": 255.0,
+    "saturated": 0.8575515747070312
+  },
+  {
+    "file": "train3-winter-TCI.png",
+    "sha256": "61b598fecda1e0e62d898170024b08005a6cb2d0e7bfe4b5d8a17e7052737340",
+    "empty": 0.0,
+    "p02": 129.0,
+    "p98": 255.0,
+    "saturated": 0.7193209330240885
+  },
+  {
+    "file": "train4-winter-TCI.png",
+    "sha256": "d7b881ba9bf4511d63ff700dd1a03e904524d82274f5775ef931d3a540777fc5",
+    "empty": 0.0,
+    "p02": 111.0,
+    "p98": 255.0,
+    "saturated": 0.6737263997395834
+  },
+  {
+    "file": "val-winter-TCI.png",
+    "sha256": "7447a569f748ed4a885334c6b1419cfe4494d3d33f9f1ee648ee055de7b055f5",
+    "empty": 0.0,
+    "p02": 255.0,
+    "p98": 255.0,
+    "saturated": 0.98419189453125
+  },
+  {
+    "file": "test1-winter-TCI.png",
+    "sha256": "4482f9d1a6a93a30cb092efb62c43addd4f4604623fcabb5b8600402bb2f117b",
+    "empty": 0.0,
+    "p02": 98.0,
+    "p98": 255.0,
+    "saturated": 0.2532056172688802
+  },
+  {
+    "file": "test2-winter-TCI.png",
+    "sha256": "4820bacb4aa0efd6ecf7aec893384d475273d468b9417b6773c1fae2186a7110",
+    "empty": 0.0,
+    "p02": 139.0,
+    "p98": 255.0,
+    "saturated": 0.8877245585123698
+  },
+  {
+    "file": "test3-winter-TCI.png",
+    "sha256": "6d11a454b7272be75552d2f0139faabfd445527f1f15708c11bfebf77b4dfd66",
+    "empty": 0.0,
+    "p02": 149.0,
+    "p98": 255.0,
+    "saturated": 0.9163500467936198
+  },
+  {
+    "file": "test4-winter-TCI.png",
+    "sha256": "383bf4b59248f7b2733be1ea6d057c5aae78c90711e2c1026e2667b11bdf3644",
+    "empty": 0.0,
+    "p02": 208.0,
+    "p98": 255.0,
+    "saturated": 0.9539998372395834
+  }
+]
