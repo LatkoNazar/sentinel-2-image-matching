@@ -17,13 +17,19 @@ The [LoFTR authors](https://arxiv.org/abs/2104.00680) trained the outdoor checkp
 3. Dual softmax and mutual selection give rough correspondences. Local matching refines the second position. Convert coordinates back to the source pixels.
 4. Keep confidence scores ≥ 0.5. Require the displacement to lie within 6 px of the componentwise median. At least six pairs and 25% of the candidates must agree. Scores are model outputs with no probability calibration.
 
-The preview draws up to 22 spatially separated matches to keep the lines readable. The video shows 18. All retained matches are available in the CLI JSON.
+The keypoint inspector draws up to 22 spatially separated matches to keep the lines readable. The circular viewer selects landmarks in the lens from up to 128 saved pairs per scene. The video shows up to 14 per adjacent pair. All retained matches are available in the CLI JSON.
 
 ## Different parts of the frame
 
 With `--tiled`, first search both full views using the same network. The preview tolerance grows with the longer side, up to three preview pixels for large inputs. If that fails, compare opposite halves and corners, then outer thirds. Within the first successful group, choose the proposal with the most consistent matches.
 
-Round the estimated translation to locate two corresponding rectangles. Split the shared area into windows of up to 512 × 512 px. Match each pair, add its two separate origins and check displacement consistency across the full set. A failed overview triggers a final search in same-index tiles. The tiled mode requires at least 12 final matches. Both scenes must fit in host memory. The overlay in the film only illustrates a horizontal shift.
+Round the estimated translation to locate two corresponding rectangles. Split the shared area into windows of up to 512 × 512 px. Match each pair, add its two separate origins and check displacement consistency across the full set. A failed overview triggers a final search in same-index tiles. The tiled mode requires at least 12 final matches. Both scenes must fit in host memory.
+
+## Four-tile demonstration
+
+The film opens with two crops sharing 25% of their area. At 7 seconds, four 1152 × 672 px crops from August and October 2016 form a mosaic. We supply the 2×2 order and match each horizontal and vertical neighbour pair separately. For each axis we average the two relevant median displacements, reverse the sign to place the images and round to whole pixels. The [saved measurements](../results/mosaic.json) give steps of 720 and 432 px, reproducing the original crop spacing. This is a visualization of a known grid layout. It does not infer tile order.
+
+Run `python mosaic.py` to recompute the measurements from the four included PNGs or `python mosaic.py --extract` to first recreate them from the raw rasters. Run `python demo.py` alone to render the saved measurements.
 
 ## What the numbers measure
 
@@ -53,6 +59,7 @@ python evaluate.py
 python evaluate_shifts.py
 python evaluate_shifts.py --extra
 python export_shift.py
+python mosaic.py
 python demo.py
 python -m pytest -q
 ```

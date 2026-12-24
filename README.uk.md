@@ -4,13 +4,13 @@
 
 Які точки на серпневій береговій лінії можна знайти в жовтні? LoFTR Outdoor шукає пари відповідних точок. Помаранчеві кола позначають орієнтири, а блакитні лінії з’єднують їх на двох знімках.
 
-[Відео · 18 с](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Демо](notebooks/demo.ipynb) · [Підготовка даних](notebooks/dataset.ipynb) · [Інтерактивний перегляд](https://latkonazar.github.io/sentinel-2-image-matching/)
+[Відео · 26 с](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Демо](notebooks/demo.ipynb) · [Підготовка даних](notebooks/dataset.ipynb) · [Інтерактивний перегляд](https://latkonazar.github.io/sentinel-2-image-matching/)
 
-[Завантажити MP4](https://raw.githubusercontent.com/LatkoNazar/sentinel-2-image-matching/main/results/seasons.mp4) · 18 с · 1600 × 960 · 30 FPS · без звуку
+[Завантажити MP4](https://raw.githubusercontent.com/LatkoNazar/sentinel-2-image-matching/main/results/seasons.mp4) · 26 с · 1600 × 960 · 30 FPS · без звуку
 
-https://github.com/user-attachments/assets/41cd5a54-a789-434c-a691-dcd1ee249426
+https://github.com/user-attachments/assets/7084f523-fa20-47ca-a64d-e827457cef0e
 
-На цій ділянці модель знайшла [1 003 відповідності](results/matches.json). У першій сцені показано 18 із них. Наприкінці відео два фрагменти з частковим перекриттям утворюють мозаїку за медіанним зсувом.
+Два фрагменти мають **25% спільної площі**. LoFTR знаходить 2 236 відповідностей і оцінює горизонтальний зсув у −767,82 пікселя за відомого зсуву −768. Із сьомої секунди чотири серпневі й жовтневі фрагменти складаються в **мозаїку 2×2**. Порядок фрагментів задано, а відстань між ними визначають [відповідності на чотирьох стиках](results/mosaic.json).
 
 ## Запуск
 

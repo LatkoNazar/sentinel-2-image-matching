@@ -33,7 +33,7 @@ def evaluate():
                 "median": round(float(np.median(e)), 3) if len(e) else None,
             }
             rows.append(row)
-            gallery.append(dict(**row, points=spread(pairs).round(3).tolist()))
+            gallery.append(dict(**row, points=spread(pairs, 128).round(3).tolist()))
             if s == "summer" and t == "autumn":
                 cv.imwrite(str(ROOT / f"results/test{i}.jpg"), draw(a, b, pairs))
     with (ROOT / "results/pairs.csv").open("w") as f:

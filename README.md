@@ -4,13 +4,13 @@
 
 Find the same shoreline, road junction or field boundary on two dates. This Python project uses pretrained LoFTR Outdoor to return pairs of pixel coordinates, including when the shared terrain falls on opposite edges of the images.
 
-[Explore 24 seasonal pairs](https://latkonazar.github.io/sentinel-2-image-matching/) · [Watch the 18-second demo](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Method and evaluation](docs/matching.md)
+[Explore 24 seasonal pairs](https://latkonazar.github.io/sentinel-2-image-matching/) · [Watch the 26-second demo](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Method and evaluation](docs/matching.md)
 
-[Download MP4](https://raw.githubusercontent.com/LatkoNazar/sentinel-2-image-matching/main/results/seasons.mp4) · 18 seconds · 1600 × 960 · 30 FPS · silent
+[Download MP4](https://raw.githubusercontent.com/LatkoNazar/sentinel-2-image-matching/main/results/seasons.mp4) · 26 seconds · 1600 × 960 · 30 FPS · silent
 
-https://github.com/user-attachments/assets/41cd5a54-a789-434c-a691-dcd1ee249426
+https://github.com/user-attachments/assets/7084f523-fa20-47ca-a64d-e827457cef0e
 
-The first scene shows 18 of [1,003 matches](results/matches.json). The last scene uses two 1,024 px crops with just **25% overlap**. Their shared strip is on the right of the first image and the left of the second. The model found 2,236 matches and estimated a horizontal displacement of −767.82 px. The known crop displacement is −768 px.
+Two crops share **25% of the terrain**. LoFTR finds 2,236 matches and estimates a horizontal shift of −767.82 px against a known −768 px. At 7 seconds, four August and October crops join into a **2×2 mosaic**. Their order is given. [Matches along the four seams](results/mosaic.json) determine the spacing.
 
 ## Try it locally
 
