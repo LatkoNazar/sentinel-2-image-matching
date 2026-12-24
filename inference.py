@@ -16,7 +16,7 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 torch.set_num_threads(2)
 
 
-def loftr():
+def loftr(adapter=None):
     from kornia.feature import LoFTR
 
     file = ROOT / "data/weights/outdoor.ckpt"
@@ -34,6 +34,9 @@ def loftr():
     model.load_state_dict(
         torch.load(file, map_location="cpu", weights_only=True)["state_dict"]
     )
+    if adapter is not None:
+        weights = torch.load(adapter, map_location="cpu", weights_only=True)
+        model.loftr_coarse.layers[-2:].load_state_dict(weights, strict=True)
     return model.eval().to(DEVICE)
 
 
@@ -192,6 +195,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("first")
     cli.add_argument("second")
+    cli.add_argument(
+        "--adapter", type=Path, help="Two fine-tuned coarse layers from train.py"
+    )
     cli.add_argument("--output", type=Path, default=Path("output"))
     cli.add_argument(
         "--tiled",
@@ -200,7 +206,7 @@ if __name__ == "__main__":
     )
     args = cli.parse_args()
     a, b = read(args.first), read(args.second)
-    pairs = (tiled if args.tiled else match)(loftr(), a, b)
+    pairs = (tiled if args.tiled else match)(loftr(args.adapter), a, b)
     shift = displacement(pairs)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "matches.json").write_text(

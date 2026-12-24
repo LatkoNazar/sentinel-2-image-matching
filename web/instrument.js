@@ -3,6 +3,8 @@ const media=location.pathname.includes('/web/')?'../results/':'media/';
 $('player').poster=media+'poster.jpg?v=2x2';
 $('download').href=$('player').src=media+'seasons.mp4?v=2x2';
 const date=id=>({spring:'07 APR 2019',summer:'30 AUG 2016',autumn:'26 OCT 2016',winter:'05 DEC 2016'})[id];
+let pairs=predictions.outdoor.grid;
+$('model').onchange=()=>{pairs=predictions[$('model').value].grid;load()};
 pairs.forEach((r,i)=>$('pair').add(new Option(r.region+' · '+date(r.a)+' → '+date(r.b),i)));
 $('pair').value='3';
 let row,photos,center,points,seq=0,frame,blend=0.5;
@@ -90,14 +92,15 @@ async function load(){
  for(let y=76;y<=436;y+=5)for(let x=136;x<=376;x+=5){
   const z=Math.max(656/Math.min(x,512-x),412/Math.min(y,512-y));
   let score=0;
-  for(const [u,v] of r.points){
+  for(const [u,v] of predictions.outdoor.grid[$('pair').value].points){
    const distance=Math.hypot(Math.abs(u-x)*z+244,(v-y)*z);
    if(distance<R-10)score+=1+(R-distance)/R;
   }
   score/=Math.sqrt(z);
   if(score>best){center=[x,y,z];best=score}
  }
- points=r.points.filter(([x,y,j,k])=>Math.max(Math.hypot((x-center[0])*center[2]+244,(y-center[1])*center[2]),Math.hypot((j-center[0])*center[2]-244,(k-center[1])*center[2]))<R-7);if(!r.count)center=[256,256,2.6];
+ if(!predictions.outdoor.grid[$('pair').value].count)center=[256,256,2.6];
+ points=r.points.filter(([x,y,j,k])=>Math.max(Math.hypot((x-center[0])*center[2]+244,(y-center[1])*center[2]),Math.hypot((j-center[0])*center[2]-244,(k-center[1])*center[2]))<R-7);
  $('dateA').textContent=date(r.a);$('dateB').textContent=date(r.b);
  $('run').disabled=false;$('mix').value=100;draw();
 }

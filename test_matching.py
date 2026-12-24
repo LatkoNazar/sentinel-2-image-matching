@@ -67,3 +67,83 @@ def test_no_points(monkeypatch):
     pts = m.tiled(None, im, im)
     assert pts.shape == (0, 5)
     assert m.displacement(pts) is None
+
+
+def test_coarse_labels():
+    from train import SIZE, indices
+
+    side = SIZE // 8
+    for dx, dy in [(0, 0), (12, -8), (-12, 12)]:
+        i, j = indices(dx, dy)
+        assert len(i) == (side - abs(dx)) * (side - abs(dy))
+        assert np.all(j % side - i % side == dx)
+        assert np.all(j // side - i // side == dy)
+
+
+def test_split_separation():
+    from train import META, TRAIN, VAL
+
+    def separate(a, b):
+        x, y, w, h = a
+        u, v, r, s = b
+        return x + w <= u or u + r <= x or y + h <= v or v + s <= y
+
+    assert separate(TRAIN, VAL)
+    windows = [(*origin, 512, 512) for origin in META["regions"].values()]
+    windows.extend(
+        [(6700, 3300, 2048, 2048), (6100, 5100, 2048, 2048), (7800, 7200, 2048, 2048)]
+    )
+    for region in (TRAIN, VAL):
+        assert all(separate(region, w) for w in windows)
+
+
+def test_point_and_shift_errors():
+    from compare import metrics
+
+    pts = np.array([[0, 0, 5, 4, 1], [1, 0, 9, 8, 1]])
+    assert metrics(pts, 5, 4) == [2, 1, 6.5, 6, 2.5, 2.5]
+    assert metrics(pts, 1024, 0) == [2, 0, "", "", "", ""]
+    assert metrics(np.empty((0, 5)), 0, 0) == [0, 0, "", "", "", ""]
+
+
+def test_augmentation_preserves_supervision():
+    import random
+
+    from train import sample
+
+    images = list(
+        np.random.default_rng(2).integers(1, 255, (4, 512, 512), dtype=np.uint8)
+    )
+    a, i, j = sample(images, random.Random(42))
+    b, u, v = sample(images, random.Random(42), random.Random(137))
+    assert m.torch.equal(i, u) and m.torch.equal(j, v)
+    assert not m.torch.equal(a, b)
+    assert b.min() >= 0 and b.max() <= 1
+
+
+def test_viewer_and_benchmark_agree():
+    import csv
+    import json
+
+    from compare import MODELS
+
+    script = (m.ROOT / "web/predictions.js").read_text()
+    viewer = json.loads(
+        script.removeprefix("const predictions=").strip().removesuffix(";")
+    )
+    with (m.ROOT / "results/comparison.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    for name in MODELS:
+        subset = [r for r in rows if r["model"] == name]
+        assert len(subset) == 96
+        assert sum(abs(int(r["dx"])) == 1024 for r in subset) == 18
+        grid = [r for r in subset if r["suite"] == "grid"]
+        assert len(grid) == 24
+        for row, example in zip(grid, viewer[name]["grid"], strict=True):
+            assert (int(row["region"]), row["a"], row["b"]) == (
+                example["region"],
+                example["a"],
+                example["b"],
+            )
+            assert int(row["matches"]) == example["count"]
+            assert int(row["within3"]) == example["within3"]

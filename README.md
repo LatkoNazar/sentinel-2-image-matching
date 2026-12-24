@@ -26,20 +26,31 @@ Open `matches.jpg` and `matches.json` in each output directory. Each match conta
 
 ## How it works
 
-[LoFTR](https://arxiv.org/abs/2104.00680) compares grayscale previews, uses attention to exchange context between images and refines corresponding positions. The pipeline filters low-confidence matches and rejects inconsistent displacements. The outdoor checkpoint was trained on MegaDepth. This project uses it without fine-tuning.
+[LoFTR](https://arxiv.org/abs/2104.00680) compares grayscale previews, uses attention to exchange context between images and refines corresponding positions. The pipeline filters low-confidence matches and rejects inconsistent displacements. The outdoor checkpoint was trained on MegaDepth. We also fine-tuned its last two coarse transformer blocks on Sentinel-2. The video and default CLI use Outdoor.
 
 For shifted views, `--tiled` searches the full scene and, if needed, opposite edges and corners. It matches smaller windows inside the estimated intersection and returns the points in the two original coordinate systems. Use equal-sized, north-up images at the same ground resolution. Large rotations, weak texture and snow can prevent reliable matches.
 
-## Results
+## Fine-tuning LoFTR
 
-| Test | Returned points within 3 px | Overlapping pairs with matches |
-|---|---:|---:|
-| [Same map grid](results/pairs.csv) | 8,720 / 8,893 (98.05%) | 22 / 24 |
-| [Shifted crops](results/shifts.csv) | 25,262 / 25,809 (97.88%) | 38 / 48 |
-| [Additional location](results/shifts-extra.csv) | 1,507 / 1,678 (89.81%) | 4 / 6 |
+**Seasonal** adapts Outdoor on 400 pairs of crops from different dates. **Seasonal + light** uses the same crops with independent gamma, gain and brightness changes. Switch models in the [viewer](https://latkonazar.github.io/sentinel-2-image-matching/) to compare the same scene.
 
-On the shifted development set, **38 of 48 pairs (79.17%)** had a median displacement within 3 px of the known crop offset. Ten pairs returned no matches. Point agreement counts only returned points. The reference comes from the shared map grid, without manual landmark labels. All sites come from a single Sentinel-2 tile. [Threshold selection, negative controls and limitations](docs/matching.md#what-the-numbers-measure)
+| Model | Successful pairs | Points within 3 px | Mean point error, px | False accepts |
+|---|---:|---:|---:|---:|
+| Outdoor | 64/78 | 97.55% | 1.117 | 0/18 |
+| Seasonal | 56/78 | 99.05% | 0.990 | 0/18 |
+| Seasonal + light | 56/78 | 99.07% | 0.987 | 0/18 |
 
-[Dataset notebook](notebooks/dataset.ipynb) · [Inference notebook](notebooks/demo.ipynb) · [Reproduce the results](docs/matching.md#rebuilding-the-examples)
+**Outdoor remains the default** because it recovers more overlapping pairs. Success requires the median displacement to be within 3 px of the known offset. Rejections count as failures on overlapping pairs. Point errors cover returned matches only. The reference is the crop grid on one tile without manual landmark labels.
+
+### Reproduce the comparison
+
+```bash
+python prepare.py
+python train.py
+python compare.py
+python inference.py samples/test-20160830.png samples/test-20161026.png --adapter output/adaptation/seasonal.pt
+```
+
+[Methods and limitations](docs/matching.md#fine-tuning) · [All results](results/comparison.csv) · [Training log](results/training.csv) · [Dataset notebook](notebooks/dataset.ipynb) · [Inference notebook](notebooks/demo.ipynb)
 
 Contains modified Copernicus Sentinel data (2016, 2019) from [Deforestation in Ukraine](https://www.kaggle.com/datasets/isaienkov/deforestation-in-ukraine).

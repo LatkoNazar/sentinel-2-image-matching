@@ -23,7 +23,6 @@ def extract():
         (BASE / folder).mkdir(exist_ok=True)
     audit = []
     for season, key in META["dates"].items():
-        key = key.replace("TCI.jp2", band + ".jp2")
         file = BASE / "data/raw" / Path(key).name
         file.parent.mkdir(exist_ok=True, parents=True)
         if not file.exists():
@@ -61,7 +60,7 @@ def extract():
                 path = BASE / "samples" / f"shift-{season}.png"
                 if not cv2.imwrite(str(path), shifted.transpose(1, 2, 0)[:, :, ::-1]):
                     raise OSError(path)
-            if season != "winter":
+            if season in ("summer", "autumn"):
                 sample = src.read(window=Window(7750, 5300, 1024, 1024))
                 path = BASE / "samples" / f"test-{key.split('_')[2][:8]}.png"
                 if not cv2.imwrite(str(path), sample.transpose(1, 2, 0)[:, :, ::-1]):
@@ -70,7 +69,7 @@ def extract():
                 im = src.read(window=Window(x, y, 512, 512))
                 if im.shape[1:] != (512, 512):
                     raise ValueError("Truncated crop")
-                img = im.transpose(1, 2, 0)[:, :, ::-1] if band == "TCI" else im[0]
+                img = im.transpose(1, 2, 0)[:, :, ::-1]
                 target = BASE / "seasonal" / f"{name}-{season}-{band}.png"
                 if not cv2.imwrite(str(target), img):
                     raise OSError(target)
@@ -81,9 +80,7 @@ def extract():
                         "empty": float(np.mean(np.all(im == 0, axis=0))),
                         "p02": float(np.percentile(img, 2)),
                         "p98": float(np.percentile(img, 98)),
-                        "saturated": float((im == 255).mean())
-                        if band == "TCI"
-                        else None,
+                        "saturated": float((im == 255).mean()),
                     }
                 )
     (BASE / "results" / f"quality-{band}.json").write_text(

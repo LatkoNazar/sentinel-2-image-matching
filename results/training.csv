@@ -1,0 +1,11 @@
+variant,step,train_ce,validation_ce
+seasonal,0,,6.030395
+seasonal,100,4.168188,4.573609
+seasonal,200,3.884578,4.254613
+seasonal,300,4.381433,4.099523
+seasonal,400,3.75051,4.00423
+augmented,0,,6.030395
+augmented,100,4.410029,4.576715
+augmented,200,4.10713,4.250727
+augmented,300,4.640627,4.099216
+augmented,400,3.979167,4.011112

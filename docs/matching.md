@@ -10,7 +10,7 @@ Each output row contains `[x1, y1, x2, y2, confidence]`. The first pair indexes 
 
 ## What the network does
 
-The [LoFTR authors](https://arxiv.org/abs/2104.00680) trained the outdoor checkpoint on MegaDepth with supervision derived from camera geometry and depth maps. This project uses the [Kornia implementation](https://github.com/kornia/kornia/tree/main/kornia/feature/loftr) with frozen weights. No Sentinel-2 fine-tuning was performed.
+The [LoFTR authors](https://arxiv.org/abs/2104.00680) trained the outdoor checkpoint on MegaDepth with supervision derived from camera geometry and depth maps. This project uses the [Kornia implementation](https://github.com/kornia/kornia/tree/main/kornia/feature/loftr) for both inference and fine-tuning. The default CLI and video use Outdoor. The viewer also offers both fine-tuned variants.
 
 1. Convert each input to grayscale, resize to 384 × 384 and scale intensities to [0, 1].
 2. A shared convolutional network produces coarse and fine features. Self-attention relates positions within a scene. Cross-attention exchanges information between scenes.
@@ -31,37 +31,44 @@ The film opens with two crops sharing 25% of their area. At 7 seconds, four 1152
 
 Run `python mosaic.py` to recompute the measurements from the four included PNGs or `python mosaic.py --extract` to first recreate them from the raw rasters. Run `python demo.py` alone to render the saved measurements.
 
+## Fine-tuning
+
+[Training code](../train.py) · [Window coordinates](../manifest.json) · [Loss history](../results/training.csv)
+
+We used four true-colour scenes of T36UYA (EPSG 32636, 10 m per pixel) acquired on 30 August, 26 October and 5 December 2016 and 7 April 2019. We held out locations, while reusing the same acquisition dates. Training uses a 4,096 × 2,560 px rectangle starting at (6300, 512). Validation uses a separate 1,536 × 1,536 px rectangle at (9000, 3400). Neither rectangle intersects the evaluation windows. All coordinates are in source pixels.
+
+Each step samples two different dates and two 256 × 256 px crops. Their origins differ by up to 96 px per axis in steps of eight. We skip either crop if its grayscale standard deviation is at most six or it contains a zero pixel. The grid supplies weak labels. An eight-pixel shift corresponds to one cell on LoFTR’s 32 × 32 coarse feature map. For each shared cell, its target index in the second crop is its original index shifted by the first crop origin minus the second, divided by eight. The loss averages cross-entropy in both directions over shared cells, with all cells in the other image as candidates. Physical changes and registration errors can make these targets noisy.
+
+Both runs start from Outdoor. We update only the last self-attention and cross-attention blocks of the coarse transformer (1,312,768 parameters). The backbone, earlier blocks, batch statistics and fine refinement remain frozen. Each run uses AdamW at 0.00001, gradient norm clipping at 1, one pair per step and the same 400 sampled pairs (seed 42). **Seasonal + light** independently varies gamma (0.7–1.4), gain (0.8–1.2) and brightness (±0.06) on each normalized input, then clips to [0, 1]. A separate RNG (137) preserves the crop sequence.
+
+Every 100 steps we evaluate 32 fixed unaugmented pairs (seed 123). The lowest validation loss occurred at step 400 for both runs. Loss went from 6.030 to 4.004 for Seasonal and 4.011 with light augmentation. These scores measure coarse classification. The final matching task also depends on confidence filtering, local refinement and rejection.
+
 ## What the numbers measure
 
-The [manifest](../manifest.json) identifies tile T36UYA, EPSG:32636 at 10 m per pixel. The true-colour dates are 7 April 2019, 30 August 2016, 26 October 2016 and 5 December 2016. The split includes differences in year and weather as well as season.
+For a match let **d** be its displacement B − A. The reference **g** is the first crop origin minus the second on the map grid. Point error is the Euclidean length of **d − g**. The mean pools all returned points on overlapping pairs, so high-count examples carry more weight. A pair succeeds when the componentwise median displacement is within 3 px of **g**. A rejection counts as a failure on a positive pair. On disjoint controls any output is a false acceptance.
 
-For a returned pair, let **d** be its displacement (B minus A). The reference **g** is the difference between the crop origins (A minus B) on the shared map grid. The point error is the Euclidean length of **d − g**. The shift error uses the median displacement in place of **d**.
+[All 288 evaluations](../results/comparison.csv) use the same inference thresholds. The grid suite uses direct matching for six date combinations at each of four 512 px locations. For the shifted suites we use tiled matching on 1024 px crops. The development windows use horizontal (±768 px), vertical (±640 px) and diagonal (±533, −377 px) shifts. An additional window uses (±733, −117 px). Controls are adjacent crops. An eight-match false acceptance in earlier development motivated the 12-match cutoff. The development set was therefore used for tuning.
 
-| Evaluation | Returned points within 3 px | Overlapping pairs with output | Median shift within 3 px | Unrelated pairs accepted |
-|---|---:|---:|---:|---:|
-| [Same grid](../results/pairs.csv) | 8,720 / 8,893 | 22 / 24 | — | — |
-| [Shift development](../results/shifts.csv) | 25,262 / 25,809 | 38 / 48 | 38 / 48 | 0 / 12 |
-| [Additional window](../results/shifts-extra.csv) | 1,507 / 1,678 | 4 / 6 | 4 / 6 | 0 / 6 |
+| Model | Grid success | Shift success | Additional window | Points returned | False accepts |
+|---|---:|---:|---:|---:|---:|
+| Outdoor | 22/24 | 38/48 | 4/6 | 36380 | 0/18 |
+| Seasonal | 20/24 | 35/48 | 1/6 | 25793 | 0/18 |
+| Seasonal + light | 20/24 | 35/48 | 1/6 | 24603 | 0/18 |
 
-Point agreement pools all retained pairs, so high-texture images carry more weight. Shift success gives each overlapping image pair one vote and counts rejections as failures. A 3 px threshold corresponds to 30 m on this grid. Locations come from the map grid without independently surveyed landmarks. Neither score guarantees absolute geolocation accuracy.
+To reduce the effect of rejections, we compared the 56 overlapping pairs on which all models returned points. Giving each image pair equal weight, mean point error was 1.199 px for Outdoor, 1.050 px for Seasonal and 1.042 px for Seasonal + light. Each model still selects its own landmarks. At the unchanged 0.5 confidence threshold, both adaptations returned fewer matches and covered fewer pairs. We kept Outdoor as the default for coverage. Confidence recalibration was outside this comparison.
 
-The same-grid check uses six date combinations at each of four 512 px locations. Two spring–winter pairs returned no matches. The shifted check uses 1024 px crops from two 2048 px windows, with horizontal (±768 px), vertical (±640 px) and diagonal (±533, −377 px) displacements. All non-overlapping controls are adjacent crops. An eight-point false match on a development control motivated raising the final minimum from six to twelve. That makes the 0/12 result a development measurement.
-
-The additional window uses (±733, −117 px) shifts and six adjacent controls. Its spring–summer and spring–winter pairs returned no matches. These small studies reuse scenes within one tile. The next validation should sample different tiles and use independent landmark labels.
+A 3 px tolerance corresponds to 30 m on the grid. The reference is based on crop geometry without surveyed landmarks. Some evaluation windows share terrain. This one-seed comparison on one tile cannot establish generalization to new tiles or sensors.
 
 ## Rebuilding the examples
 
-Run from the repository root after installing the dependencies in the README. The included crops suffice for the notebooks, viewer and movie. Shift evaluation requires the original TCI rasters.
+Run from the repository root after installing the dependencies in the README. The [dataset notebook](../notebooks/dataset.ipynb) shows the test windows. The [inference notebook](../notebooks/demo.ipynb) uses the included examples. Training and shifted evaluation need the four original rasters.
 
 ```bash
 python prepare.py
-python evaluate.py
-python evaluate_shifts.py
-python evaluate_shifts.py --extra
-python export_shift.py
-python mosaic.py
-python demo.py
+python train.py
+python compare.py
+python export_viewer.py
 python -m pytest -q
 ```
 
-[Data preparation](../notebooks/dataset.ipynb) checks the projection and grid in the source rasters. [Inference demo](../notebooks/demo.ipynb) shows how to inspect one feature at native resolution. The movie renderer requires FFmpeg with libx264 and DejaVu fonts. The [viewer](../web/index.html) replays saved predictions locally.
+Training writes the two updated blocks to `output/adaptation/seasonal.pt` and `output/adaptation/augmented.pt`. The CLI applies them over the verified Outdoor weights. Rebuilding the [viewer](../web/index.html) exports stored results for all three models. The optional movie renderer requires FFmpeg with libx264 and DejaVu fonts.

@@ -18,15 +18,18 @@ a{color:#85c7fa;text-underline-offset:4px}#film{display:block;max-width:960px;ma
 <section><h1>Cross-season matches</h1><output id="count"></output></section>
 <nav><label>Area <select id="region"><option>1<option>2<option>3<option>4<option value="shift">25% overlap</option></select></label>
 <label>Dates <select id="dates"></select></label>
+<label>LoFTR <select id="model"><option value="outdoor">Outdoor</option><option value="seasonal">Seasonal</option><option value="augmented">Seasonal + light</option></select></label>
 <button id="lines">Hide matches</button><button id="replay">Replay</button></nav>
 <canvas width="1024" height="512" aria-label="Satellite images with corresponding landmarks"></canvas>
 <p id="detail" aria-live="polite"></p>
 <footer>Modified Copernicus Sentinel data (2016, 2019)<span>Stored predictions · 24 pairs + 2 shifted views</span></footer>
-<script src="pairs.js"></script><script src="shift.js"></script>
+<script src="predictions.js"></script>
 <script>
 const el=id=>document.getElementById(id), canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const dates=el('dates'),region=el('region'),names={spring:'07 Apr 2019',summer:'30 Aug 2016',autumn:'26 Oct 2016',winter:'05 Dec 2016'};
-pairs.forEach(pair=>{pair.points=pair.points.slice(0,22)});
+let {grid:pairs,shift:shifted}=predictions.outdoor;
+for(const model of Object.values(predictions))for(const pair of model.grid)pair.points=pair.points.slice(0,22);
+el('model').onchange=()=>{({grid:pairs,shift:shifted}=predictions[el('model').value]);load()};
 pairs.slice(0,6).forEach((p,i)=>dates.add(new Option(names[p.a]+'  /  '+names[p.b],i)));
 dates.value='3';
 let current,images,frame,show=true,revision=0;
@@ -56,7 +59,7 @@ function replay(){
 async function load(){
  const id=++revision;images=null;ctx.clearRect(0,0,1024,512);
  current=region.value==="shift"?shifted[Number(dates.value)]:pairs[6*(region.value-1)+Number(dates.value)];
- el('count').textContent=current.count+' matches';info();
+ el('count').textContent=current.count+' matches'+(current.count&&!current.shift?' · '+(100*current.within3/current.count).toFixed(1)+'% within 3 px':'');info();
  const next=[current.a,current.b].map(s=>{const im=new Image();im.src=region.value==="shift"?'chips/shift-'+s+'.png':'chips/test'+current.region+'-'+s+'-TCI.png';return im});
  await Promise.all(next.map(im=>im.decode()));
  if(id===revision){images=next;replay()}
