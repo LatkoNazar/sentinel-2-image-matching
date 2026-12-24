@@ -1,1 +1,81 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><title>Sentinel-2 matching</title><a href="./">Open the seasonal viewer</a></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasonal matches · Sentinel-2</title>
+<style>
+*{box-sizing:border-box}body{margin:3vh auto;width:min(94%,1200px);background:#0d1117;color:#e6edf3;font:16px system-ui}
+header,footer,nav,section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{border-bottom:1px solid #323c46;padding:14px 0;font:14px monospace;color:#a1b6cb}
+h1{font:clamp(28px,4vw,52px) Georgia;margin:20px 0}strong{color:#ffab52}
+select,button{color:#e6edf3;background:#151c24;border:1px solid #424d56;border-radius:3px;padding:9px;font:inherit;cursor:pointer}
+button,output{color:#79dcd7}label{font:14px monospace;color:#a1b6cb}nav{justify-content:start}
+canvas{width:100%;display:block;margin:18px 0 0;cursor:crosshair}p{color:#a1b6cb;line-height:1.55}
+output{font:15px monospace}footer{border-top:1px solid #323c46;border-bottom:none}
+a{color:#85c7fa;text-underline-offset:4px}#film{display:block;max-width:960px;margin:48px auto;scroll-margin-top:20px}video{display:block;width:100%;margin:16px 0;background:#0d1117}h2{font:32px Georgia;font-weight:400}button:hover,button:focus-visible{border-color:#79dcd7}html{color-scheme:dark}select{max-width:100%}#detail{min-height:3em}
+</style>
+<header><a href="index.html">← Match test</a><span>LoFTR OUTDOOR &nbsp; · &nbsp; 10 M / PX</span><a href="index.html#film">Watch 26 s demo ↓</a><a href="https://github.com/LatkoNazar/sentinel-2-image-matching">GitHub ↗</a></header>
+<section><h1>Cross-season matches</h1><output id="count"></output></section>
+<nav><label>Area <select id="region"><option>1<option>2<option>3<option>4<option value="shift">25% overlap</option></select></label>
+<label>Dates <select id="dates"></select></label>
+<button id="lines">Hide matches</button><button id="replay">Replay</button></nav>
+<canvas width="1024" height="512" aria-label="Satellite images with corresponding landmarks"></canvas>
+<p id="detail" aria-live="polite"></p>
+<footer>Modified Copernicus Sentinel data (2016, 2019)<span>Stored predictions · 24 pairs + 2 shifted views</span></footer>
+<script src="pairs.js"></script><script src="shift.js"></script>
+<script>
+const el=id=>document.getElementById(id), canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const dates=el('dates'),region=el('region'),names={spring:'07 Apr 2019',summer:'30 Aug 2016',autumn:'26 Oct 2016',winter:'05 Dec 2016'};
+pairs.forEach(pair=>{pair.points=pair.points.slice(0,22)});
+pairs.slice(0,6).forEach((p,i)=>dates.add(new Option(names[p.a]+'  /  '+names[p.b],i)));
+dates.value='3';
+let current,images,frame,show=true,revision=0;
+function paint(t=1,active=-1){
+ if(!images)return;
+ images.forEach((im,i)=>ctx.drawImage(im,512*i,0,512,512));
+ if(!show)return;
+ current.points.forEach(([x,y,u,v],i)=>{
+  if(current.shift){x/=2;y/=2;u/=2;v/=2} u+=512;
+  const f=Math.min(1,Math.max(0,t*2-i/current.points.length));
+  if(!f)return;
+  ctx.globalAlpha=active<0||active===i?1:.1;
+  ctx.strokeStyle='#52d2ec';ctx.lineWidth=active===i?2:1;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(u-x)*f,y+(v-y)*f);ctx.stroke();
+  ctx.strokeStyle='#ffa438';ctx.lineWidth=2;
+  for(let [a,b] of [[x,y],[u,v]]){ctx.beginPath();ctx.arc(a,b,active===i?7:4,0,2*Math.PI);ctx.stroke()}
+ });
+ ctx.globalAlpha=1;
+}
+function info(){el('detail').textContent=current.count?(current.shift?'Shift B − A ('+current.shift.join(', ')+') px · ':'')+current.points.length+' pairs shown. Hover over or tap a circle to inspect its coordinates.':'No consistent matches passed the confidence and displacement checks.'}
+function replay(){
+ cancelAnimationFrame(frame);show=true;el('lines').textContent='Hide matches';
+ const start=performance.now();
+ function tick(now){let t=(now-start)/1200;paint(t);if(t<1)frame=requestAnimationFrame(tick)}
+ frame=requestAnimationFrame(tick);
+}
+async function load(){
+ const id=++revision;images=null;ctx.clearRect(0,0,1024,512);
+ current=region.value==="shift"?shifted[Number(dates.value)]:pairs[6*(region.value-1)+Number(dates.value)];
+ el('count').textContent=current.count+' matches';info();
+ const next=[current.a,current.b].map(s=>{const im=new Image();im.src=region.value==="shift"?'chips/shift-'+s+'.png':'chips/test'+current.region+'-'+s+'-TCI.png';return im});
+ await Promise.all(next.map(im=>im.decode()));
+ if(id===revision){images=next;replay()}
+}
+canvas.onpointerdown=canvas.onpointermove=e=>{
+ if(!show||!images)return;
+ let x=e.offsetX*1024/canvas.clientWidth,y=e.offsetY*512/canvas.clientHeight;
+ const scale=current.shift ? 0.5 : 1;const i=current.points.findIndex(([a,b,c,d])=>Math.min(Math.hypot(a*scale-x,b*scale-y),Math.hypot(c*scale+512-x,d*scale-y))<13);
+ if(i>=0){cancelAnimationFrame(frame);let [a,b,c,d,s]=current.points[i];el('detail').textContent='('+a+', '+b+') → ('+c+', '+d+')   ·   Confidence '+s}
+ else info();paint(1,i)
+};
+canvas.onpointerleave=()=>{paint();info()};
+el('lines').onclick=()=>{cancelAnimationFrame(frame);show=!show;el('lines').textContent=show?'Hide matches':'Show matches';paint();info()};
+el('replay').onclick=replay;dates.onchange=load;
+region.onchange=()=>{
+ dates.replaceChildren();
+ const data=region.value==='shift'?shifted:pairs.slice(0,6);
+ data.forEach((p,i)=>dates.add(new Option(names[p.a]+'  /  '+names[p.b],i)));
+ dates.value=data===shifted?'0':'3';load();
+};load();
+</script>
+</html>
