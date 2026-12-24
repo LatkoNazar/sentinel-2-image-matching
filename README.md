@@ -4,9 +4,11 @@
 
 Find the same shoreline, road junction or field boundary on two dates. This Python project uses pretrained LoFTR Outdoor to return pairs of pixel coordinates, including when the shared terrain falls on opposite edges of the images.
 
-[Explore 24 seasonal pairs](https://latkonazar.github.io/sentinel-2-image-matching/) · [Watch the 18-second demo](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Download MP4](results/seasons.mp4) · [Method and evaluation](docs/matching.md)
+[Explore 24 seasonal pairs](https://latkonazar.github.io/sentinel-2-image-matching/) · [Watch the 18-second demo](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Method and evaluation](docs/matching.md)
 
-[![Watch the demo. Orange circles mark corresponding landmarks in August and October.](results/poster.jpg)](https://latkonazar.github.io/sentinel-2-image-matching/#film)
+[Download MP4](https://raw.githubusercontent.com/LatkoNazar/sentinel-2-image-matching/main/results/seasons.mp4) · 18 seconds · 1600 × 960 · 30 FPS · silent
+
+https://github.com/user-attachments/assets/41cd5a54-a789-434c-a691-dcd1ee249426
 
 The first scene shows 18 of [1,003 matches](results/matches.json). The last scene uses two 1,024 px crops with just **25% overlap**. Their shared strip is on the right of the first image and the left of the second. The model found 2,236 matches and estimated a horizontal displacement of −767.82 px. The known crop displacement is −768 px.
 

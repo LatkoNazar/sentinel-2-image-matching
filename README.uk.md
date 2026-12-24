@@ -4,11 +4,13 @@
 
 Які точки на серпневій береговій лінії можна знайти в жовтні? LoFTR Outdoor шукає пари відповідних точок. Помаранчеві кола позначають орієнтири, а блакитні лінії з’єднують їх на двох знімках.
 
-[Відео · 18 с](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Завантажити MP4](results/seasons.mp4) · [Демо](notebooks/demo.ipynb) · [Підготовка даних](notebooks/dataset.ipynb) · [Інтерактивний перегляд](https://latkonazar.github.io/sentinel-2-image-matching/)
+[Відео · 18 с](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Демо](notebooks/demo.ipynb) · [Підготовка даних](notebooks/dataset.ipynb) · [Інтерактивний перегляд](https://latkonazar.github.io/sentinel-2-image-matching/)
 
-[![Переглянути демо сезонного матчингу](results/poster.jpg)](https://latkonazar.github.io/sentinel-2-image-matching/#film)
+[Завантажити MP4](https://raw.githubusercontent.com/LatkoNazar/sentinel-2-image-matching/main/results/seasons.mp4) · 18 с · 1600 × 960 · 30 FPS · без звуку
 
-На цій ділянці модель знайшла [1 003 відповідності](results/matches.json). На обкладинці показано 18 із них. Наприкінці відео два фрагменти з частковим перекриттям утворюють мозаїку за медіанним зсувом.
+https://github.com/user-attachments/assets/41cd5a54-a789-434c-a691-dcd1ee249426
+
+На цій ділянці модель знайшла [1 003 відповідності](results/matches.json). У першій сцені показано 18 із них. Наприкінці відео два фрагменти з частковим перекриттям утворюють мозаїку за медіанним зсувом.
 
 ## Запуск
 
