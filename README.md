@@ -4,7 +4,7 @@
 
 Find the same shoreline, road junction or field boundary on two dates. This Python project uses pretrained LoFTR Outdoor to return pairs of pixel coordinates, including when the shared terrain falls on opposite edges of the images.
 
-[Explore 24 seasonal pairs](https://latkonazar.github.io/sentinel-2-image-matching/) · [Watch the 26-second demo](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Method and evaluation](docs/matching.md)
+[Explore 96 seasonal pairs](https://latkonazar.github.io/sentinel-2-image-matching/) · [Watch the 26-second demo](https://latkonazar.github.io/sentinel-2-image-matching/#film) · [Method and evaluation](docs/matching.md)
 
 [Download MP4](https://raw.githubusercontent.com/LatkoNazar/sentinel-2-image-matching/main/results/seasons.mp4) · 26 seconds · 1600 × 960 · 30 FPS · silent
 
@@ -30,6 +30,17 @@ Open `matches.jpg` and `matches.json` in each output directory. Each match conta
 
 For shifted views, `--tiled` searches the full scene and, if needed, opposite edges and corners. It matches smaller windows inside the estimated intersection and returns the points in the two original coordinate systems. Use equal-sized, north-up images at the same ground resolution. Large rotations, weak texture and snow can prevent reliable matches.
 
+## Evaluation across 12 countries
+
+| Model | Successful pairs | False accepts | Points within 3 px | Mean point error, px |
+|---|---:|---:|---:|---:|
+| Outdoor | 132/144 | 3/144 | 99.55% | 0.567 |
+| Adaptive | 132/144 | 4/144 | 99.74% | 0.515 |
+
+**Outdoor remains the default.** Adaptive uses Seasonal + light and retries rejected pairs at 0.05 after a first pass at 0.50. On the new sites it did not improve coverage without additional false accepts. [Individual results](results/holdout.csv) · [Protocol](docs/matching.md#international-evaluation)
+
+The viewer includes 72 international pairs and 24 Ukrainian pairs. The training comparison below uses only the Ukrainian tile.
+
 ## Fine-tuning LoFTR
 
 **Seasonal** adapts Outdoor on 400 pairs of crops from different dates. **Seasonal + light** uses the same crops with independent gamma, gain and brightness changes. Switch models in the [viewer](https://latkonazar.github.io/sentinel-2-image-matching/) to compare the same scene.
@@ -40,7 +51,7 @@ For shifted views, `--tiled` searches the full scene and, if needed, opposite ed
 | Seasonal | 56/78 | 99.05% | 0.990 | 0/18 |
 | Seasonal + light | 56/78 | 99.07% | 0.987 | 0/18 |
 
-**Outdoor remains the default** because it recovers more overlapping pairs. Success requires the median displacement to be within 3 px of the known offset. Rejections count as failures on overlapping pairs. Point errors cover returned matches only. The reference is the crop grid on one tile without manual landmark labels.
+Success requires the median displacement to be within 3 px of the known offset. Rejections count as failures on overlapping pairs. Point errors cover returned matches only. The reference is the crop grid on one tile without manual landmark labels.
 
 ### Reproduce the comparison
 
@@ -48,9 +59,10 @@ For shifted views, `--tiled` searches the full scene and, if needed, opposite ed
 python prepare.py
 python train.py
 python compare.py
-python inference.py samples/test-20160830.png samples/test-20161026.png --adapter output/adaptation/seasonal.pt
+python holdout.py
+python inference.py samples/test-20160830.png samples/test-20161026.png --adaptive
 ```
 
 [Methods and limitations](docs/matching.md#fine-tuning) · [All results](results/comparison.csv) · [Training log](results/training.csv) · [Dataset notebook](notebooks/dataset.ipynb) · [Inference notebook](notebooks/demo.ipynb)
 
-Contains modified Copernicus Sentinel data (2016, 2019) from [Deforestation in Ukraine](https://www.kaggle.com/datasets/isaienkov/deforestation-in-ukraine).
+Contains modified Copernicus Sentinel data (2016, 2019) from [Deforestation in Ukraine](https://www.kaggle.com/datasets/isaienkov/deforestation-in-ukraine) and [Sentinel-2 L2A scenes](holdout.csv) from 2022–23.

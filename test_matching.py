@@ -147,3 +147,54 @@ def test_viewer_and_benchmark_agree():
             )
             assert int(row["matches"]) == example["count"]
             assert int(row["within3"]) == example["within3"]
+
+
+def test_retry_on_rejection_only(monkeypatch):
+    from types import SimpleNamespace
+
+    net = SimpleNamespace(coarse_matching=SimpleNamespace(thr=0.04999))
+    image = np.ones((64, 64, 3), dtype=np.uint8)
+    calls = []
+
+    def low_confidence(net, a, b):
+        calls.append(1)
+        return np.array([[x, 0, x + 4, 0, 0.1] for x in range(8)])
+
+    monkeypatch.setattr(m, "candidates", low_confidence)
+    pts, t = m.adaptive(net, image, image)
+    assert len(pts) == 8 and t == 0.05 and len(calls) == 1
+    monkeypatch.setattr(
+        m,
+        "candidates",
+        lambda *args: np.array(
+            [[x, 0, x + 4, 0, 0.8 if x < 7 else 0.1] for x in range(8)]
+        ),
+    )
+    pts, t = m.adaptive(net, image, image)
+    assert len(pts) == 7 and t == 0.5
+
+
+def test_holdout_integrity():
+    import csv
+    import json
+    from collections import Counter
+
+    with (m.ROOT / "results/holdout.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    with (m.ROOT / "holdout.csv").open() as f:
+        scenes = list(csv.DictReader(f))
+    assert len(scenes) == 48 and len({r["country"] for r in scenes}) == 12
+    script = (m.ROOT / "web/sites.js").read_text()
+    sites = json.loads(script.removeprefix("const sites=").strip().removesuffix(";"))
+    for name in ["outdoor", "adaptive"]:
+        cases = [r for r in rows if r["model"] == name]
+        assert Counter(r["case"] for r in cases) == dict.fromkeys(
+            ["grid", "shift", "adjacent", "distant"], 72
+        )
+        assert len({(r["site"], r["a"], r["b"], r["case"]) for r in cases}) == 288
+        for r, v in zip(
+            [r for r in cases if r["case"] == "grid"], sites[name], strict=True
+        ):
+            assert (r["site"], r["a"], r["b"]) == (v["site"], v["a"], v["b"])
+            assert int(r["matches"]) == v["count"]
+            assert float(r["threshold"]) == v["threshold"]

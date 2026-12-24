@@ -59,6 +59,28 @@ To reduce the effect of rejections, we compared the 56 overlapping pairs on whic
 
 A 3 px tolerance corresponds to 30 m on the grid. The reference is based on crop geometry without surveyed landmarks. Some evaluation windows share terrain. This one-seed comparison on one tile cannot establish generalization to new tiles or sensors.
 
+## International evaluation
+
+[48 source windows and checksums](../holdout.csv) · [576 model evaluations](../results/holdout.csv) · [Evaluation script](../holdout.py)
+
+We chose the 0.05 retry cutoff from seven thresholds on a validation window in Ukraine. On the earlier Ukrainian benchmark we then explored retrying only after rejection. This recovered 72 of 78 overlaps with zero false accepts on 18 controls. Those results informed the design. We froze the rule before evaluating new locations.
+
+Adaptive uses the Seasonal + light checkpoint. LoFTR's internal candidate floor is lowered to 0.04999 so the second pass has access to weaker matches. We first require confidence ≥ 0.50. Only an empty final result triggers a retry at ≥ 0.05. The retry reuses identical image windows and retains the same displacement and support checks. The scores are confidence cutoffs, not calibrated probabilities.
+
+We read 512 × 512 true-colour windows from Sentinel-2 L2A scenes in 12 countries. Each window is displaced by 1,024 columns from a previously sampled site in the same scene. The 2022–23 scenes are outside LoFTR adaptation and threshold selection. The six possible date pairs per site share images and are correlated. No site was removed for cloud, snow or open water.
+
+- **72 aligned pairs** use direct matching on the full windows.
+- **72 shifted pairs** use tiled matching on 320 px crops with offsets of ±192 px on one axis or (144, −96) and its reverse.
+- **72 adjacent controls** use disjoint 256 px halves of the upper strip. We run 24 through tiled search and 48 through direct matching.
+- **72 distant controls** use direct matching between a site and the next country in alphabetical site order, wrapping at the end.
+
+| Model | Successful pairs | False accepts | Points within 3 px | Mean point error, px |
+|---|---:|---:|---:|---:|
+| Outdoor | 132/144 | 3/144 | 99.55% | 0.567 |
+| Adaptive | 132/144 | 4/144 | 99.74% | 0.515 |
+
+The deployment criterion was more successful pairs at no increase in false accepts. Adaptive did not meet both conditions. Both models rejected all 12 positive pairs at the Sydney window, which is mostly open water. Every false acceptance came from adjacent crops. Both models rejected all 72 distant pairs. The lower mean error applies only to points returned on overlapping pairs. False accepts count separately. The interactive circles use saved grid matches and compressed previews. All measurements use uncompressed decoded pixels. The video remains an Outdoor example.
+
 ## Rebuilding the examples
 
 Run from the repository root after installing the dependencies in the README. The [dataset notebook](../notebooks/dataset.ipynb) shows the test windows. The [inference notebook](../notebooks/demo.ipynb) uses the included examples. Training and shifted evaluation need the four original rasters.
@@ -67,8 +89,9 @@ Run from the repository root after installing the dependencies in the README. Th
 python prepare.py
 python train.py
 python compare.py
+python holdout.py
 python export_viewer.py
 python -m pytest -q
 ```
 
-Training writes the two updated blocks to `output/adaptation/seasonal.pt` and `output/adaptation/augmented.pt`. The CLI applies them over the verified Outdoor weights. Rebuilding the [viewer](../web/index.html) exports stored results for all three models. The optional movie renderer requires FFmpeg with libx264 and DejaVu fonts.
+Training writes the two updated blocks to `output/adaptation/seasonal.pt` and `output/adaptation/augmented.pt`. The CLI applies them over the verified Outdoor weights. Run `python inference.py samples/test-20160830.png samples/test-20161026.png --adaptive` after training to use the retry rule. The international evaluation and [viewer](../web/index.html) export require network access on the first run to cache the 48 windows. The optional movie renderer requires FFmpeg with libx264 and DejaVu fonts.

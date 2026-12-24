@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sentinel-2 / Seasonal matches</title>
-<link rel="stylesheet" href="instrument.css"></head>
+<link rel="stylesheet" href="instrument.css?v=4"></head>
 <body>
 <header><div class="brand"><i></i>Sentinel-2</div><nav><strong>01 &nbsp; Match test</strong><a href="inspect.html">02 &nbsp; Keypoints</a><a href="#film">03 &nbsp; Film · 26 s</a></nav><a href="https://github.com/LatkoNazar/sentinel-2-image-matching">Source ↗</a></header>
 <main>
-<div class="intro"><h1>Seasonal matching</h1><div class="sub">T36UYA &nbsp; / &nbsp; UKRAINE<br>10 M PER PIXEL &nbsp; · &nbsp; EPSG 32636</div></div>
+<div class="intro"><h1>Seasonal matching</h1><div class="sub" id="location">T36UYA &nbsp; / &nbsp; UKRAINE<br>10 M PER PIXEL &nbsp; · &nbsp; EPSG 32636</div></div>
 <div class="bar">
-<label>Area & dates <select id="pair" aria-label="Test pair"></select></label>
-<label>LoFTR <select id="model"><option value="outdoor">Outdoor</option><option value="seasonal">Seasonal</option><option value="augmented">Seasonal + light</option></select></label>
+<label>Location & dates <select id="pair" aria-label="Test pair"></select></label>
+<label>LoFTR <select id="model"><option value="outdoor">Outdoor</option><option value="adaptive">Adaptive</option><option value="seasonal">Seasonal</option><option value="augmented">Seasonal + light</option></select></label>
 <span id="status" role="status">Loading imagery</span>
 <label><input type="checkbox" id="dots" checked> Keypoints</label>
 </div>
@@ -25,14 +25,14 @@
 <section class="notes">
 <div><span>01 / METHOD</span><h2>What overlaps?</h2></div>
 <p>Each circle shows a different date. Run the test to bring corresponding landmarks together. The lens in the middle blends the aligned images. Switch the blend to compare one date at a time.</p>
-<p>Switch from Outdoor to Seasonal to see how fine-tuning changes the matches. Seasonal + light also varies brightness and contrast during training. The circles show a sample of the matches. <a href="inspect.html">Inspect coordinates and shifted views ↗</a></p>
+<p>Compare Outdoor with Adaptive on the same landscape. Adaptive retries at 0.05 when the fine-tuned model finds no consistent matches at 0.50. The two fixed-threshold training variants are available for Ukraine. <a href="inspect.html">Inspect coordinates and shifted views ↗</a></p>
 </section>
 <section id="film">
 <h2>From two views to a 2×2 mosaic</h2>
 <video id="player" controls playsinline preload="none" width="1600" aria-label="Two overlapping views align, then four August and October crops form a mosaic"></video>
 <p>The film uses LoFTR Outdoor. Two views share a quarter of their terrain. Seven seconds in, four crops slide together, first across each row and then vertically. The tile order is fixed. Matching landmarks set the spacing.</p>
-<a id="download" download>Download MP4</a> &nbsp; · &nbsp; <a href="https://github.com/LatkoNazar/sentinel-2-image-matching/blob/main/docs/matching.md#what-the-numbers-measure">Compare all three models ↗</a>
+<a id="download" download>Download MP4</a> &nbsp; · &nbsp; <a href="https://github.com/LatkoNazar/sentinel-2-image-matching/blob/main/docs/matching.md#what-the-numbers-measure">See the 12-country comparison ↗</a>
 </section>
 </main>
-<footer>Modified Copernicus Sentinel data (2016, 2019) &nbsp; / &nbsp; <a href="https://www.kaggle.com/datasets/isaienkov/deforestation-in-ukraine">Dataset ↗</a><span>Nazar Latko</span></footer>
-<script src="predictions.js"></script><script src="instrument.js?v=3"></script></body></html>
+<footer>Modified Copernicus Sentinel data (2016, 2019, 2022–23) &nbsp; / &nbsp; <a href="https://www.kaggle.com/datasets/isaienkov/deforestation-in-ukraine">Ukraine ↗</a> · <a href="https://github.com/LatkoNazar/sentinel-2-image-matching/blob/main/holdout.csv">International scenes ↗</a><span>Nazar Latko</span></footer>
+<script src="predictions.js?v=4"></script><script src="sites.js"></script><script src="instrument.js?v=4"></script></body></html>

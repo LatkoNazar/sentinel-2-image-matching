@@ -63,7 +63,7 @@ def consensus(matches, radius=6):
 
 
 @torch.inference_mode()
-def match(net, a, b, radius=6):
+def candidates(net, a, b):
     if a.shape != b.shape:
         raise ValueError("Use equal-sized windows at the same ground resolution")
     h, w = a.shape[:2]
@@ -83,7 +83,43 @@ def match(net, a, b, radius=6):
     xy = torch.cat([out["keypoints0"], out["keypoints1"]], 1).cpu().numpy()
     xy = (xy + 0.5) * np.array([w, h, w, h]) / 384 - 0.5
     score = out["confidence"].cpu().numpy()
-    return consensus(np.column_stack([xy, score])[score >= 0.5], radius)
+    return np.column_stack([xy, score])
+
+
+class Retry:
+    """One image pair. Reuse identical LoFTR windows across confidence cutoffs."""
+
+    def __init__(self, net):
+        self.net = net
+        self.cache = {}
+        self.threshold = 0.5
+
+    def points(self, a, b):
+        key = (a.shape, hashlib.sha256(a.tobytes() + b.tobytes()).digest())
+        if key not in self.cache:
+            self.cache[key] = candidates(self.net, a, b)
+        return self.cache[key]
+
+
+def match(net, a, b, radius=6):
+    if isinstance(net, Retry):
+        pts, threshold = net.points(a, b), net.threshold
+    else:
+        pts, threshold = candidates(net, a, b), 0.5
+    return consensus(pts[pts[:, 4] >= threshold], radius)
+
+
+def adaptive(net, a, b, use_tiles=False):
+    """Use a dedicated net with coarse_matching.thr set below 0.05."""
+    if net.coarse_matching.thr >= 0.05:
+        raise ValueError("Set the internal LoFTR threshold below 0.05")
+    run = tiled if use_tiles else match
+    pair = Retry(net)
+    pts = run(pair, a, b)
+    if not len(pts):
+        pair.threshold = 0.05
+        pts = run(pair, a, b)
+    return pts, pair.threshold
 
 
 def displacement(pairs):
@@ -204,9 +240,26 @@ if __name__ == "__main__":
         action="store_true",
         help="Locate shifted overlap before matching tiles",
     )
+    cli.add_argument(
+        "--adaptive",
+        action="store_true",
+        help="Retry rejected pairs at 0.05 with the augmented checkpoint",
+    )
     args = cli.parse_args()
+    if args.adaptive and args.adapter is None:
+        args.adapter = ROOT / "output/adaptation/augmented.pt"
+    if args.adapter and not args.adapter.is_file():
+        cli.error(
+            "Missing adapter. Run prepare.py and train.py first or specify an existing --adapter file."
+        )
     a, b = read(args.first), read(args.second)
-    pairs = (tiled if args.tiled else match)(loftr(args.adapter), a, b)
+    net = loftr(args.adapter)
+    if args.adaptive:
+        net.coarse_matching.thr = 0.04999
+        pairs, cutoff = adaptive(net, a, b, args.tiled)
+    else:
+        pairs = (tiled if args.tiled else match)(net, a, b)
+        cutoff = 0.5
     shift = displacement(pairs)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "matches.json").write_text(
@@ -214,6 +267,7 @@ if __name__ == "__main__":
             {
                 "columns": ["x1", "y1", "x2", "y2", "confidence"],
                 "matches": pairs.tolist(),
+                "confidence_cutoff": cutoff,
                 "shift_b_minus_a_px": None if shift is None else shift.tolist(),
             }
         )
