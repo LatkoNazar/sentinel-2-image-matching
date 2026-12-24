@@ -1,44 +1,46 @@
-"""Held-out region study with a controlled perturbation and a same-grid proxy."""
+"""Native pairs only. The common Sentinel map grid supplies a reference, never a match input."""
 
-from inference import register, read, project, ROOT, cv, np, json
-import itertools
+import csv
+from itertools import combinations
+
+from inference import ROOT, cv, draw, json, loftr, match, np, read, spread
 
 
 def evaluate():
     rows = []
-    grid = np.array(list(itertools.product([128, 512, 896], repeat=2)))
-    for region in ["test", "south"]:
-        files = sorted((ROOT / "samples").glob(region + "-*.png"))
-        for a, b in itertools.combinations(files, 2):
-            for turn in [0, 7]:
-                truth = cv.getRotationMatrix2D((512, 512), turn, 1.03 if turn else 1.0)
-                if turn:
-                    truth[:, 2] += [38, -23]
-                target = cv.warpAffine(read(b), truth, (1024, 1024))
-                for learned in [False, True]:
-                    row = dict(
-                        region=region,
-                        reference=a.stem,
-                        target=b.stem,
-                        rotation=turn,
-                        learned=learned,
-                    )
-                    try:
-                        M, pairs = register(read(a), target, learned)
-                        errors = np.linalg.norm(
-                            project(grid, M) - project(grid, truth), axis=1
-                        )
-                        row.update(
-                            inliers=len(pairs),
-                            grid_median_px=round(float(np.median(errors)), 3),
-                            grid_max_px=round(float(errors.max()), 3),
-                        )
-                    except ValueError as exc:
-                        row.update(failure=str(exc))
-                    rows.append(row)
-                    print(row, flush=True)
-    (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results/benchmark.json").write_text(json.dumps(rows, indent=2) + "\n")
+    net = loftr()
+    gallery = []
+    import shutil
+
+    (ROOT / "web/chips").mkdir(exist_ok=True)
+    for src in (ROOT / "seasonal").glob("test*-TCI.png"):
+        shutil.copyfile(src, ROOT / "web/chips" / src.name)
+    for i in range(1, 5):
+        images = {
+            s: read(ROOT / f"seasonal/test{i}-{s}-TCI.png")
+            for s in ["spring", "summer", "autumn", "winter"]
+        }
+        for s, t in combinations(images, 2):
+            a, b = images[s], images[t]
+            pairs = match(net, a, b)
+            e = np.linalg.norm(pairs[:, 2:4] - pairs[:, :2], axis=1)
+            row = {
+                "region": i,
+                "a": s,
+                "b": t,
+                "count": len(e),
+                "within3": int((e <= 3).sum()),
+                "median": round(float(np.median(e)), 3) if len(e) else None,
+            }
+            rows.append(row)
+            gallery.append(dict(**row, points=spread(pairs).round(3).tolist()))
+            if s == "summer" and t == "autumn":
+                cv.imwrite(str(ROOT / f"results/test{i}.jpg"), draw(a, b, pairs))
+    with (ROOT / "results/pairs.csv").open("w") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    (ROOT / "web/pairs.js").write_text("const pairs=" + json.dumps(gallery) + ";")
 
 
 if __name__ == "__main__":
