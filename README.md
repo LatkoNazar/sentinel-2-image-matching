@@ -1,6 +1,6 @@
 **English** · [Українська](README.uk.md)
 
-# Cross-season Sentinel-2 matching
+# Cross-season Sentinel-2 satellite image matching with LoFTR
 
 Find the same shoreline, road junction or field boundary on two dates. This Python project uses pretrained LoFTR Outdoor to return pairs of pixel coordinates, including when the shared terrain falls on opposite edges of the images.
 
