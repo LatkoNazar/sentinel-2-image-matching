@@ -46,6 +46,16 @@ LoFTR шукає зсув на оглядовій парі, за потреби 
 
 У демо доступні 72 пари з нових ділянок і 24 з України. Наведений нижче експеримент із донавчанням стосується лише українського тайла.
 
+## Готові адаптери LoFTR
+
+[Завантажте Seasonal або Seasonal + light](https://huggingface.co/LatkoNazar/sentinel-2-loftr-adapters). Після встановлення залежностей запустіть
+
+```bash
+python -m pip install huggingface_hub
+hf download LatkoNazar/sentinel-2-loftr-adapters --local-dir output/hf-adapters
+python inference.py samples/test-20160830.png samples/test-20161026.png --adapter output/hf-adapters/seasonal.pt
+```
+
 ## Донавчання LoFTR
 
 **Outdoor** — вихідні ваги з MegaDepth. **Seasonal** — два останні блоки трансформера грубого зіставлення, донавчені на 400 парах сезонних фрагментів. **Seasonal + light** використовує ті самі пари зі змінами гами, яскравості й контрасту. У [демо](https://latkonazar.github.io/sentinel-2-image-matching/) можна перемикати моделі на одному кадрі.

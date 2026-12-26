@@ -41,6 +41,16 @@ For shifted views, `--tiled` searches the full scene and, if needed, opposite ed
 
 The viewer includes 72 international pairs and 24 Ukrainian pairs. The training comparison below uses only the Ukrainian tile.
 
+## Pretrained LoFTR adapters
+
+[Download Seasonal or Seasonal + light](https://huggingface.co/LatkoNazar/sentinel-2-loftr-adapters). After installing the project dependencies, run
+
+```bash
+python -m pip install huggingface_hub
+hf download LatkoNazar/sentinel-2-loftr-adapters --local-dir output/hf-adapters
+python inference.py samples/test-20160830.png samples/test-20161026.png --adapter output/hf-adapters/seasonal.pt
+```
+
 ## Fine-tuning LoFTR
 
 **Seasonal** adapts Outdoor on 400 pairs of crops from different dates. **Seasonal + light** uses the same crops with independent gamma, gain and brightness changes. Switch models in the [viewer](https://latkonazar.github.io/sentinel-2-image-matching/) to compare the same scene.
